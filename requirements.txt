@@ -1,0 +1,6 @@
+openai>=2.0,<4
+pydantic>=2.9,<3
+tiktoken>=0.9,<1
+rich>=13,<16
+python-dotenv>=1,<2
+ijson>=3.3,<4

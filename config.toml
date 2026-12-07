@@ -1,0 +1,33 @@
+encoding = "o200k_base"
+chunk_tokens = 6000
+overlap = 0.125
+synthesis_tokens = 32000
+concurrency = 4
+batch_size = 100
+poll_seconds = 30
+retries = 4
+max_usd = 15.00
+# 이름, 조직, 지명 등 원문에 등장하는 표기를 필요에 따라 추가합니다.
+mask_terms = []
+# 슬래시 날짜의 월/일 순서 등 TXT 로컬 형식이 다를 때 지정합니다.
+txt_time_format = ""
+
+# USD / 100만 토큰. 표준 단가이며 Batch에는 배율을 적용합니다.
+batch_multiplier = 0.5
+[extract]
+model = "gpt-6.2-sol"
+effort = "low"
+output_tokens = 6000
+input_rate = 2.0
+cached_rate = 0.10
+write_rate = 2.5
+output_rate = 10.0
+
+[synthesis]
+model = "gpt-6.2-astra"
+effort = "medium"
+output_tokens = 6000
+input_rate = 8.0
+cached_rate = 0.4
+write_rate = 10.0
+output_rate = 40.0
