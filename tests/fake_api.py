@@ -41,6 +41,7 @@ class FakeAPI:
             ids = [e["id"] for e in data if e.get("period") == "현재"]
             if ids:
                 value.update(status="후보 제시", candidates=[dict(family="물류·출고 운영", period="현재",
+                    confidence="중간",
                     support=[dict(text="주문 수량을 실물과 대조하고 출고 보류 건을 인계한다고 말했다.", evidence=ids)],
                     against=[])], questions=["출고 업무가 주된 담당 업무인가요?"],
                     limits=["같은 출고 업무를 여러 직무에서 맡을 수 있습니다."])

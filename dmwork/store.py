@@ -26,10 +26,12 @@ def exclusive(directory):
 
 
 class Store:
-    def __init__(self, path, signature, cfg, enc, mode):
+    def __init__(self, path, signature, cfg, enc, mode, goal="occupation", custom_prompt=""):
         self.db = sqlite3.connect(path)
         self.db.row_factory = sqlite3.Row
         self.cfg, self.enc, self.mode = cfg, enc, mode
+        self.goal = goal or "occupation"
+        self.custom_prompt = (custom_prompt or "").strip()
         self.db.executescript("""
             CREATE TABLE IF NOT EXISTS meta(signature TEXT PRIMARY KEY);
             CREATE TABLE IF NOT EXISTS jobs(
@@ -62,7 +64,8 @@ class Store:
         return math.ceil(total * (self.cfg.batch_multiplier if self.mode == "batch" else 1))
 
     def body(self, phase, data):
-        body = request_body(phase, self.cfg, [wire(r) for r in data] if phase == "extract" else data)
+        body = request_body(phase, self.cfg, [wire(r) for r in data] if phase == "extract" else data,
+                            goal=self.goal, custom_prompt=self.custom_prompt)
         if self.mode == "normal":
             body["service_tier"] = "default"
         return body
@@ -72,6 +75,8 @@ class Store:
             # Synthesis cache must track prompt/schema/model changes. Keep the
             # original extraction and review keys to reuse existing checkpoints.
             return digest(["synthesis-v2", phase, data, self.body(phase, data)])
+        if self.goal != "occupation" or self.custom_prompt:
+            return digest(["goal-v1", self.goal, self.custom_prompt, phase, data])
         return digest([phase, data])
 
     def enqueue(self, phase, data):

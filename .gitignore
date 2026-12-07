@@ -5,6 +5,7 @@ __pycache__/
 .env.*
 !.env.example
 output/
+projects/
 dmwork-backup-*/
 *.db*
 .pytest_cache/

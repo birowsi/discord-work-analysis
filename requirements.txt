@@ -4,3 +4,4 @@ tiktoken>=0.9,<1
 rich>=13,<16
 python-dotenv>=1,<2
 ijson>=3.3,<4
+nicegui>=4,<5
